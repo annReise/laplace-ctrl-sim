@@ -14,6 +14,10 @@ enum class DampingType {
 
 class SystemModel {
 public:
+    void reset();
+    double step(double input_force, double dt);
+    double position() const;
+    double velocity() const;
     SystemModel(double mass, double damping, double stiffness);
 
     double naturalFrequency() const;
@@ -27,4 +31,7 @@ private:
     double m_;
     double c_;
     double k_;
+    double x_ = 0.0;
+    double v_ = 0.0;
+
 };

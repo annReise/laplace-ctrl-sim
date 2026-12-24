@@ -64,3 +64,24 @@ void SystemModel::printSummary() const {
     }
     std::cout << "Type: " << type << "\n";
 }
+
+void SystemModel::reset() {
+    x_ = 0.0;
+    v_ = 0.0;
+}
+
+double SystemModel::step(double input_force, double dt) {
+    // Using semi-implicit Euler method for numerical integration
+    double a = (input_force - c_ * v_ - k_ * x_) / m_;
+    v_ += a * dt;
+    x_ += v_ * dt;
+    return x_;
+}
+
+double SystemModel::position() const {
+    return x_;
+}
+
+double SystemModel::velocity() const {
+    return v_;
+}   
